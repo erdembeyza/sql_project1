@@ -1,3 +1,7 @@
+#http://127.0.0.1:8000/docs
+#uvicorn main:app --reload
+
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
 import schemas
 from database import db_baglanti
@@ -34,3 +38,14 @@ def basvurulari_getir():
             return sonuclar
     finally:
         baglanti.close()
+
+
+
+# CORS İzinlerini Ekleme
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Geliştirme aşamasında her yerden gelen isteği kabul et
+    allow_credentials=True,
+    allow_methods=["*"],  # GET, POST, PUT, DELETE hepsine izin ver
+    allow_headers=["*"],
+)
